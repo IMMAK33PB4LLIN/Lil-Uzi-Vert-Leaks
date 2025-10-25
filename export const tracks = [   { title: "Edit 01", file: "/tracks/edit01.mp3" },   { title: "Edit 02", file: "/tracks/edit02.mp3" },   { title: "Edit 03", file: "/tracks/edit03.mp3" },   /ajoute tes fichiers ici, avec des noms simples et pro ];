@@ -1,0 +1,64 @@
+export const tracks = [
+  { title: "Edit 01", file: "/tracks/edit01.mp3" },
+  { title: "Edit 02", file: "/tracks/edit02.mp3" },
+  { title: "Edit 03", file: "/tracks/edit03.mp3" },
+  // ajoute tes fichiers ici, avec des noms simples et pro
+];
+import { useState } from "react";
+import { tracks } from "../data/tracks";
+
+export default function Home() {
+  const [audio, setAudio] = useState(null);
+  const [current, setCurrent] = useState(null);
+
+  const play = (file) => {
+    if (audio) audio.pause();
+    const newAudio = new Audio(file);
+    newAudio.play();
+    setAudio(newAudio);
+    setCurrent(file);
+  };
+
+  return (
+    <main style={{
+      minHeight: "100vh",
+      backgroundColor: "#121212",
+      color: "#ffffff",
+      fontFamily: "sans-serif",
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      padding: "2rem"
+    }}>
+      <h1 style={{ fontSize: "2.5rem", marginBottom: "2rem", textAlign: "center", fontWeight: 300 }}>
+        Playlist
+      </h1>
+
+      <div style={{ width: "100%", maxWidth: 600 }}>
+        {tracks.map((t, i) => (
+          <button
+            key={i}
+            onClick={() => play(t.file)}
+            style={{
+              display: "block",
+              width: "100%",
+              marginBottom: "0.5rem",
+              padding: "0.75rem",
+              backgroundColor: current === t.file ? "#ffffff" : "#1e1e1e",
+              color: current === t.file ? "#000000" : "#ffffff",
+              border: "1px solid #333",
+              borderRadius: 6,
+              textAlign: "left",
+              cursor: "pointer",
+              fontSize: "1rem",
+              fontWeight: 400,
+              transition: "all 0.2s"
+            }}
+          >
+            {t.title}
+          </button>
+        ))}
+      </div>
+    </main>
+  );
+}
